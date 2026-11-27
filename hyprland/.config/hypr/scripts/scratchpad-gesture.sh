@@ -19,5 +19,5 @@ else
     fi
 fi
 
-hyprctl keyword animation "specialWorkspace,1,3,easeOutQuint,$ANIM"
-hyprctl dispatch togglespecialworkspace magic
+hyprctl eval "hl.animation({ leaf = \"specialWorkspace\", enabled = true, speed = 3, bezier = \"easeOutQuint\", style = \"$ANIM\" })"
+hyprctl dispatch 'hl.dsp.workspace.toggle_special("magic")'
